@@ -48,3 +48,10 @@ next-env.d.ts
 *.sqlite
 *.sqlite3
 
+.prisma/
+
+# agents and IDE metadata
+.agents/
+.claude/
+.gemini/
+.windsurf/
