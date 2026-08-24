@@ -160,31 +160,6 @@
   line-height: 1.4;
 }
 
-.demoCredentials {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px dashed var(--border-color);
-}
-
-.demoTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-}
-
-.demoItems {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.demoItems p {
-  margin: 0.25rem 0;
-}
-
 /* Spinner Animation */
 .spinner {
   width: 20px;

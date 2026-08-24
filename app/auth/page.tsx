@@ -163,14 +163,6 @@ function AuthForm() {
             {loading ? <span className={styles.spinner}></span> : activeTab === "login" ? "Sign In" : "Sign Up"}
           </button>
         </form>
-
-        <div className={styles.demoCredentials}>
-          <p className={styles.demoTitle}>Demo Credentials</p>
-          <div className={styles.demoItems}>
-            <p><strong>Admin:</strong> admin@shopsphere.com | admin123</p>
-            <p><strong>Customer:</strong> user@shopsphere.com | user123</p>
-          </div>
-        </div>
       </div>
     </div>
   );
