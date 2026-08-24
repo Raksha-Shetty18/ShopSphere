@@ -4,9 +4,10 @@ ShopSphere is a simple, premium, and fully-featured full-stack E-Commerce Web Ap
 
 ---
 
-## 🚀 Live Demo & Deployment Readiness
-
-ShopSphere is structured to be deployed instantly on platforms like **Vercel** or **Render**, using **SQLite** for zero-configuration local development and seamlessly connecting to a serverless **PostgreSQL** database (like Supabase or Neon) in production.
+## 🚀 Live Demo & Deployment
+*   **Live Web Application**: [https://jrdy42z8dk18882mhsjrkblq.ewr.prisma.build](https://jrdy42z8dk18882mhsjrkblq.ewr.prisma.build)
+*   **Hosting Platform**: **Prisma Compute** (Serverless Next.js container environment)
+*   **Database**: **Prisma Postgres** (Serverless PostgreSQL database instance)
 
 ---
 
@@ -127,32 +128,34 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ---
 
-## ☁️ Deployment Instructions (SQLite to PostgreSQL)
+## ☁️ Production Deployment (Prisma Compute & Prisma Postgres)
 
-When deploying to production, follow these steps to connect a cloud PostgreSQL database:
+The application is deployed in production using the **Prisma Platform (Compute & Postgres)**. Below are the steps to redeploy or configure:
 
-### 1. Get a Cloud PostgreSQL Database
-Get a free database connection string from **Supabase** or **Neon**.
-
-### 2. Update the Prisma Schema Provider
-Open `prisma/schema.prisma` and change the database provider from `sqlite` to `postgresql`:
-```prisma
-datasource db {
-  provider = "postgresql"
-}
+### 1. Authenticate with Prisma CLI
+Run the login command in your terminal to authenticate with the platform:
+```bash
+npx @prisma/cli@latest auth login
 ```
 
-### 3. Deploy to Vercel
-1. Push your repository to GitHub.
-2. Link the repository in the **Vercel Dashboard**.
-3. Add the following **Environment Variables** in Vercel:
-   *   `DATABASE_URL`: `postgresql://your-username:your-password@your-host:5432/your-db?sslmode=require`
-   *   `JWT_SECRET`: `your_custom_long_jwt_secret_string`
-   *   `PORT`: `3000`
-   *   `NODE_ENV`: `production`
-4. Set the **Build Command** override to run database migrations and compile client classes before building:
-   `npx prisma db push && npm run build`
-5. Click **Deploy**. Vercel will build the Next.js pages and launch the app online!
+### 2. Configure Database & Project
+Create a serverless database instance on the platform:
+```bash
+npx @prisma/cli@latest database create main --branch main
+```
+
+Add your environment variables to the project scope:
+```bash
+npx @prisma/cli@latest project env add DATABASE_URL="postgres://..." --role production
+npx @prisma/cli@latest project env add JWT_SECRET="your_jwt_secret" --role production
+```
+
+### 3. Deploy App Code
+Next.js projects must compile in standalone output mode for serverless hosting. Ensure `output: "standalone"` is enabled in your `next.config.ts`.
+Then deploy the code:
+```bash
+npx @prisma/cli@latest app deploy --prod --yes
+```
 
 ---
 
